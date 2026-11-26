@@ -1,11 +1,21 @@
 /**
+ * This function must add two numbers and return sum of numbers
+ * @param a {number|string}
+ * @param b {number|string}
+ * @returns {number}
+ */
+function sum(a, b) {
+  return Number(a) + Number(b);
+}
+
+/**
  * This function must subtraction two numbers and return result of subtraction
  * @param a {number|string}
  * @param b {number|string}
  * @returns {number}
  */
 function subtraction(a, b) {
-  // Write your code here
+  return Number(a) - Number(b);
 }
 
 /**
@@ -15,7 +25,7 @@ function subtraction(a, b) {
  * @returns {number}
  */
 function division(a, b) {
-  // Write your code here
+  return Number(a) / Number(b);
 }
 
 /**
@@ -25,7 +35,7 @@ function division(a, b) {
  * @returns {number}
  */
 function multiplication(a, b) {
-  // Write your code here
+  return Number(a) * Number(b);
 }
 
 /**
@@ -35,7 +45,7 @@ function multiplication(a, b) {
  * @returns {number}
  */
 function percentage(value, percent) {
-  // Write your code here
+  return Number(value) * Number(percent) / 100;
 }
 
 /**
@@ -44,7 +54,7 @@ function percentage(value, percent) {
  * @returns {number}
  */
 function getWholeNumberPart(number) {
-  // Write your code here
+  return Math.trunc(Number(number));
 }
 
 /**
@@ -53,7 +63,11 @@ function getWholeNumberPart(number) {
  * @returns {number[]}
  */
 function getEvenNumbers(numbers) {
-  // Write your code here
+  if (!Array.isArray(numbers)) {
+    throw new TypeError('getEvenNumbers expects an array of numbers');
+  }
+
+  return numbers.filter(number => Number(number) % 2 === 0);
 }
 
 /**
@@ -62,7 +76,11 @@ function getEvenNumbers(numbers) {
  * @returns {number}
  */
 function getMaxNumber(numbers) {
-  // Write your code here
+  if (!Array.isArray(numbers)) {
+    throw new TypeError('getMaxNumber expects an array of numbers');
+  }
+
+  return Math.max(...numbers);
 }
 
 /**
@@ -71,7 +89,14 @@ function getMaxNumber(numbers) {
  * @returns {{min: number, max: number}}
  */
 function getMinAndMaxNumbers(numbers) {
-  // Write your code here
+  if (!Array.isArray(numbers)) {
+    throw new TypeError('getMinAndMaxNumbers expects an array of numbers');
+  }
+
+  return {
+    min: Math.min(...numbers),
+    max: Math.max(...numbers)
+  };
 }
 
 /**
@@ -80,7 +105,13 @@ function getMinAndMaxNumbers(numbers) {
  * @returns {number}
  */
 function arithmeticMeans(numbers) {
-  // Write your code here
+  if (!Array.isArray(numbers)) {
+    throw new TypeError('arithmeticMeans expects an array of numbers');
+  }
+
+  const total = numbers.reduce((accumulator, number) => accumulator + Number(number), 0);
+
+  return total / numbers.length;
 }
 
 /**
@@ -89,7 +120,7 @@ function arithmeticMeans(numbers) {
  * @returns {string[]}
  */
 function getVowels(str) {
-  // Write your code here
+  return String(str).match(/[aeiou]/gi) || [];
 }
 
 /**
@@ -97,8 +128,12 @@ function getVowels(str) {
  * @param str {string[]}
  * @returns {string}
  */
-function cancatString() {
-  // Write your code here
+function cancatString(str) {
+  if (!Array.isArray(str)) {
+    throw new TypeError('cancatString expects an array of strings');
+  }
+
+  return str.join('');
 }
 
 /**
@@ -109,7 +144,7 @@ function cancatString() {
  */
 
 function splitString(str, divider) {
-  // Write your code here
+  return String(str).split(divider);
 }
 
 /**
@@ -119,7 +154,7 @@ function splitString(str, divider) {
  * @returns {boolean}
  */
 function hasSubString(str, subStr) {
-  // Write your code here
+  return String(str).includes(subStr);
 }
 
 /**
@@ -128,7 +163,9 @@ function hasSubString(str, subStr) {
  * @returns {boolean}
  */
 function isLowerCase(char) {
-  // Write your code here
+  const value = String(char);
+
+  return value === value.toLowerCase() && value !== value.toUpperCase();
 }
 
 module.exports = {
